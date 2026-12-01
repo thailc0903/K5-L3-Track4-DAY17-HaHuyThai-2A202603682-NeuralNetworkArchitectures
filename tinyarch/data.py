@@ -59,4 +59,11 @@ def random_shift(x, max_px=2):
     if max_px <= 0:
         return x
     # TODO-3 (random_shift): write your code here (see README).
-    raise NotImplementedError("TODO-3 (random_shift)")
+    bg = (0 - MEAN) / STD
+    padded = F.pad(x, (max_px, max_px, max_px, max_px), value=bg)
+    offsets = torch.randint(0, 2 * max_px + 1, (x.shape[0], 2))
+    height, width = x.shape[-2:]
+    return torch.stack([
+        image[:, oy:oy + height, ox:ox + width]
+        for image, (oy, ox) in zip(padded, offsets.tolist())
+    ])

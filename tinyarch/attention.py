@@ -9,7 +9,8 @@ def attention(q, k, v):
     q, k, v: (batch, heads, tokens, d_head). Returns (batch, heads, tokens, d_head).
     """
     # TODO-A (attention): write your code here (see README).
-    raise NotImplementedError("TODO-A (attention)")
+    scores = (q @ k.transpose(-2, -1)) / math.sqrt(q.shape[-1])
+    return scores.softmax(dim=-1) @ v
 
 
 class SelfAttention(nn.Module):
